@@ -71,6 +71,8 @@ pytest -q
 Models are routed through OpenRouter (or directly via `google_genai:` / `anthropic:` / `openai:` if those provider keys are set). Set `OPENROUTER_API_KEY` in `.env`, then choose OpenRouter model IDs with `SCOUT_MODEL` and optionally `SCOUT_FALLBACK_MODEL`, for example `openai:openai/gpt-4o-mini` and `openai:google/gemini-2.5-flash-lite`. `SCOUT_MAX_TOKENS` (default `2048`) caps per-call token reservation so parallel batches do not trigger provider in-flight credit limits.
 
 ## Frontend (Streamlit)
+**Live deployed app:** https://talent-market-scout-pntrd3dvnaxwr5kpzhbhf2.streamlit.app/
+
 ```bash
 streamlit run app.py
 ```
