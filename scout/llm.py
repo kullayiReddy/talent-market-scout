@@ -13,14 +13,30 @@ class LLMError(RuntimeError):
     pass
 
 
+def _get_secret(key: str) -> str | None:
+    val = os.getenv(key)
+    if val:
+        return val
+    try:
+        import streamlit as st
+        if key in st.secrets and isinstance(st.secrets[key], str):
+            return st.secrets[key].strip() or None
+        for _, section in st.secrets.items():
+            if hasattr(section, "get") and isinstance(section.get(key), str):
+                return section[key].strip() or None
+    except Exception:
+        pass
+    return None
+
+
 def _init_model(name):
-    max_tokens = int(os.getenv("SCOUT_MAX_TOKENS", "2048"))
+    max_tokens = int(_get_secret("SCOUT_MAX_TOKENS") or "2048")
     if name.startswith(("google_genai:", "anthropic:")):
         if name.startswith("google_genai:"):
             return init_chat_model(name, max_output_tokens=max_tokens)
         return init_chat_model(name, max_tokens=max_tokens)
-    or_key = os.getenv("OPENROUTER_API_KEY")
-    oa_key = os.getenv("OPENAI_API_KEY")
+    or_key = _get_secret("OPENROUTER_API_KEY")
+    oa_key = _get_secret("OPENAI_API_KEY")
     if or_key and ("/" in name or not oa_key):
         return init_chat_model(
             name,
@@ -30,17 +46,17 @@ def _init_model(name):
         )
     if oa_key:
         return init_chat_model(name, api_key=oa_key, max_tokens=max_tokens)
-    raise LLMError("Set OPENROUTER_API_KEY (or provider API key) in .env.")
+    raise LLMError("Set OPENROUTER_API_KEY (or provider API key) in .env or Streamlit Secrets.")
 
 
 @lru_cache
 def primary():
-    return _init_model(os.getenv("SCOUT_MODEL", "openai:openai/gpt-4o-mini"))
+    return _init_model(_get_secret("SCOUT_MODEL") or "openai:openai/gpt-4o-mini")
 
 
 @lru_cache
 def fallback():
-    name = os.getenv("SCOUT_FALLBACK_MODEL")
+    name = _get_secret("SCOUT_FALLBACK_MODEL")
     return _init_model(name) if name else None
 
 

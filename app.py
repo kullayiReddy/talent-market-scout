@@ -16,8 +16,12 @@ st.set_page_config(page_title="Talent Market Scout", page_icon="📊", layout="w
 # Streamlit Cloud keeps keys in st.secrets; expose them as env vars for the agent.
 try:
     for _k, _v in st.secrets.items():
-        if isinstance(_v, str) and _v:
-            os.environ.setdefault(_k, _v)
+        if isinstance(_v, str) and _v.strip():
+            os.environ[_k] = os.environ.get(_k) or _v.strip()
+        elif hasattr(_v, "items"):
+            for _sk, _sv in _v.items():
+                if isinstance(_sv, str) and _sv.strip():
+                    os.environ[_sk] = os.environ.get(_sk) or _sv.strip()
 except Exception:
     pass
 
