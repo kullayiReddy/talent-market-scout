@@ -1,0 +1,9 @@
+.env
+__pycache__/
+*.pyc
+.venv/
+.pytest_cache/
+.pytest-basetemp/
+outputs/
+Joveo_Talent_Agent_Assessment.pdf
+.streamlit/secrets.toml

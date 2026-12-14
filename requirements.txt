@@ -1,0 +1,10 @@
+langgraph>=0.6
+langchain>=0.3
+langchain-anthropic
+langchain-openai
+langchain-google-genai
+python-dotenv
+requests
+pydantic>=2
+streamlit
+pytest
