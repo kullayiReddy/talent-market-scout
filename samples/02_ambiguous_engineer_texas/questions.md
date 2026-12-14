@@ -1,6 +1,4 @@
-- **Q:** Which city in Texas are you referring to for the Engineer role?
+- **Q:** What type of engineer are you looking for (e.g., software, civil, mechanical)?
   **A:** Software engineer
-- **Q:** What type of engineering are you interested in (e.g., software, civil, mechanical)?
+- **Q:** Are you referring to a specific city in Texas?
   **A:** Dallas-Fort Worth area
-- **Q:** Are you looking for remote, onsite, or a hybrid work model?
-  **A:** Mid-level

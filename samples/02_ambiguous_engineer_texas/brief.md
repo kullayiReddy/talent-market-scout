@@ -1,40 +1,39 @@
 # Talent Market Brief: Software Engineer, Dallas-Fort Worth area
 
 ## Summary
-No usable postings were found for Software Engineer in Dallas-Fort Worth area.
+In the Dallas-Fort Worth area, there is a substantial demand for Software Engineers, with 69 postings relevant to this role. However, it is important to note that the number of postings that disclosed compensation is relatively low, leading to limited insights into pay levels.
 
 ## Hiring outlook: **Competitive**
-Insufficient evidence to judge; neutral default, treat as unknown.
+There are many fresh postings from 52 distinct employers, indicating high-volume demand.
 
 ## Insights
 
 | Finding | Confidence | Postings behind it |
 |---|---|---|
+| There are 69 relevant postings for Software Engineer roles. | High | 69 |
+| 88.4% of the postings were added in the last 7 days, indicating fresh demand. | High | 69 |
+| A total of 52 distinct employers are hiring for Software Engineer positions. | High | 69 |
+| The median annual salary for disclosed postings is USD 140,200. | Medium | 14 |
+| Only 14 postings, or 20.3%, disclosed pay, indicating low data quality on compensation. | High | 69 |
+| The top skills in demand are Java (8 postings), .NET (6 postings), and C# (6 postings). | High | 69 |
 
 ## Recommendations
 - **Suggested title:** Software Engineer
-- **Salary band:** not enough postings disclose pay to recommend one
-- **Lead the job description with:** n/a
+- **Salary band:** USD 134,700 - 152,925 per year (middle 50% (p25-p75) of postings that disclose pay)
+- **Lead the job description with:** Java, .NET, C#, React, design, Angular, Azure, SQL Server
 
 ## Evidence
-- Relevant postings: 0 of 0 analysed (0 fetched; API reports ~0 matches)
-- Pay disclosed in 0 postings
-- Top employers: n/a
-- Top skills (share of relevant postings): n/a
+- Relevant postings: 69 of 289 analysed (289 fetched; API reports ~882 matches)
+- Pay disclosed in 14 postings (20%); median USD 140,200
+- Top employers: Deloitte (4), Maximus (3), Lockheed Martin (3), Walmart (3), DataAnnotation (2)
+- Top skills (share of relevant postings): Java 12%, .NET 9%, C# 9%, React 7%, design 7%, Angular 7%, Azure 6%, SQL Server 6%, Python 4%, Node.js 4%
 
 ## Run notes
-- Asked: Which city in Texas are you referring to for the Engineer role? -> **Software engineer**
-- Asked: What type of engineering are you interested in (e.g., software, civil, mechanical)? -> **Dallas-Fort Worth area**
-- Asked: Are you looking for remote, onsite, or a hybrid work model? -> **Mid-level**
-- Assumption: The request specifies an Engineer role, which was clarified to be a Software Engineer.
-- Assumption: The location specified is the Dallas-Fort Worth area in Texas, USA.
-- Assumption: The requester is looking for a mid-level position.
+- Asked: What type of engineer are you looking for (e.g., software, civil, mechanical)? -> **Software engineer**
+- Asked: Are you referring to a specific city in Texas? -> **Dallas-Fort Worth area**
+- Assumption: The request specifically refers to a Software Engineer role.
+- Assumption: The location is understood as the Dallas-Fort Worth area in Texas, USA.
 - Assumption: Hiring outlook is a proxy from demand-side signals only; the jobs API has no candidate-supply data.
 - Assumption: All figures are in USD (local currency of the search country); no FX conversion applied.
-- Broaden retries used: 2
-- Note: No relevant postings to analyse; brief contains no market claims.
-- Note: Fetch: +0 postings, 0 duplicates removed, 0 unique (0 title-relevant).
-- Note: Broaden #1: date range -> 90 days, title variants -> ['Software Engineer', 'Mid-level Software Engineer', 'Software Developer', 'Engineer, Software', 'Application Developer', 'Full Stack Developer', 'Software Development Engineer']
-- Note: Fetch: +0 postings, 0 duplicates removed, 0 unique (0 title-relevant).
-- Note: Broaden #2: date range -> 180 days, search radius -> 100 km
-- Note: Fetch: +0 postings, 0 duplicates removed, 0 unique (0 title-relevant).
+- Broaden retries used: 0
+- Note: Fetch: +380 postings, 91 duplicates removed, 289 unique (67 title-relevant).

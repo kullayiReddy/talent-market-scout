@@ -26,7 +26,7 @@ START -> intake --(ambiguous?)--> clarify  [interrupt #1] --> intake (re-parse w
 | Conditional edges (2 decisions) | `route_after_intake` (clear?), `route_after_fetch` (enough postings?) |
 | `@tool` bound to the model | `tools.search_jobs`, bound in `nodes.fetch` |
 | Pydantic structured output | `scout/schemas.py`, `llm.structured_call` |
-| Extras | 2nd pause (plan approval), `Send` parallel batches, retry + fallback model, Streamlit UI |
+| Extras + Stretch goal | 2nd pause (plan approval), `Send` parallel batches (>200 postings), retry + fallback model, Streamlit UI, LangGraph `Store` long-term memory (`scout/store.py`) |
 
 ## Design principles
 1. **The LLM reads and writes; code counts.** The model only (a) parses the request, (b) flags relevance and lists skills per posting, (c) writes prose. All counts, medians, percentiles and shares come from `analytics.py`, so every number traces to postings.
@@ -37,6 +37,7 @@ START -> intake --(ambiguous?)--> clarify  [interrupt #1] --> intake (re-parse w
    - pay: High >= 30 disclosing postings **and** (p75-p25)/median <= 0.6 **and** >= 25% of postings disclose pay; Medium >= 10; else Low. Low disclosure caps at Medium because employers that publish pay are not a random sample.
 4. **Salary hygiene:** Adzuna's *predicted* salaries are ignored (not employer-disclosed); sub-threshold midpoints are treated as hourly and annualised (x2080); outliers beyond 0.3x-3x median are dropped and counted. One country per run means one currency, no FX.
 5. **Bounded loops:** clarification rounds (2), broaden retries (2), tool rounds (4). When a bound is hit the agent proceeds and says so in run notes.
+6. **Long-term memory (`scout/store.py`):** A JSON-backed LangGraph `Store` (`PersistentMemoryStore` extending `InMemoryStore`) persists user preferences (`currency`, `work_mode`) per `user_id` across runs and restarts, applying them as defaults when a new request omits them.
 
 ## Setup
 ### Windows PowerShell
@@ -49,8 +50,10 @@ Copy-Item .env.example .env
 python -m scout.cli "Data Analyst, Bangalore"
 python -m scout.cli "Engineer, Texas" --answers "Software engineer" "Dallas-Fort Worth area"
 python -m scout.cli "Data Analyst, Bangalore" --approve-plan
+python -m scout.cli "Backend Engineer, Berlin, budget in EUR" --user-id alice
+python -m scout.cli "Data Analyst, London" --user-id alice   # remembers EUR preference from Store
 streamlit run app.py
-python -m pytest -q
+python -m pytest -q --basetemp=.pytest-basetemp
 ```
 
 ### macOS / Linux
@@ -65,9 +68,7 @@ streamlit run app.py
 pytest -q
 ./scripts/run_samples.sh
 ```
-Models are routed through OpenRouter. Set `OPENROUTER_API_KEY` in `.env`, then choose
-OpenRouter model IDs with `SCOUT_MODEL` and optionally `SCOUT_FALLBACK_MODEL`, for example
-`openai:openai/gpt-4o-mini` and `openai:google/gemini-2.0-flash-001`.
+Models are routed through OpenRouter (or directly via `google_genai:` / `anthropic:` / `openai:` if those provider keys are set). Set `OPENROUTER_API_KEY` in `.env`, then choose OpenRouter model IDs with `SCOUT_MODEL` and optionally `SCOUT_FALLBACK_MODEL`, for example `openai:openai/gpt-4o-mini` and `openai:google/gemini-2.5-flash-lite`. `SCOUT_MAX_TOKENS` (default `2048`) caps per-call token reservation so parallel batches do not trigger provider in-flight credit limits.
 
 ## Frontend (Streamlit)
 ```bash

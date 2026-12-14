@@ -3,92 +3,250 @@
     "role": "Software Engineer",
     "location": "Dallas-Fort Worth area",
     "country_code": "us",
-    "seniority": "Mid-level",
+    "seniority": null,
     "work_mode": "any",
     "currency": null,
     "needs_clarification": false,
     "clarifying_questions": [],
     "assumptions": [
-      "The request specifies an Engineer role, which was clarified to be a Software Engineer.",
-      "The location specified is the Dallas-Fort Worth area in Texas, USA.",
-      "The requester is looking for a mid-level position."
+      "The request specifically refers to a Software Engineer role.",
+      "The location is understood as the Dallas-Fort Worth area in Texas, USA."
     ]
   },
-  "summary": "No usable postings were found for Software Engineer in Dallas-Fort Worth area.",
-  "insights": [],
+  "summary": "In the Dallas-Fort Worth area, there is a substantial demand for Software Engineers, with 69 postings relevant to this role. However, it is important to note that the number of postings that disclosed compensation is relatively low, leading to limited insights into pay levels.",
+  "insights": [
+    {
+      "topic": "demand",
+      "statement": "There are 69 relevant postings for Software Engineer roles.",
+      "confidence": "High",
+      "n_postings": 69
+    },
+    {
+      "topic": "recency",
+      "statement": "88.4% of the postings were added in the last 7 days, indicating fresh demand.",
+      "confidence": "High",
+      "n_postings": 69
+    },
+    {
+      "topic": "employers",
+      "statement": "A total of 52 distinct employers are hiring for Software Engineer positions.",
+      "confidence": "High",
+      "n_postings": 69
+    },
+    {
+      "topic": "compensation",
+      "statement": "The median annual salary for disclosed postings is USD 140,200.",
+      "confidence": "Medium",
+      "n_postings": 14
+    },
+    {
+      "topic": "data_quality",
+      "statement": "Only 14 postings, or 20.3%, disclosed pay, indicating low data quality on compensation.",
+      "confidence": "High",
+      "n_postings": 69
+    },
+    {
+      "topic": "skills",
+      "statement": "The top skills in demand are Java (8 postings), .NET (6 postings), and C# (6 postings).",
+      "confidence": "High",
+      "n_postings": 69
+    }
+  ],
   "recommendations": {
     "suggested_title": "Software Engineer",
-    "salary_band": null,
-    "lead_skills": []
+    "salary_band": {
+      "low": 134700.0,
+      "high": 152925.0,
+      "currency": "USD",
+      "period": "annual",
+      "basis": "middle 50% (p25-p75) of postings that disclose pay"
+    },
+    "lead_skills": [
+      "Java",
+      ".NET",
+      "C#",
+      "React",
+      "design",
+      "Angular",
+      "Azure",
+      "SQL Server"
+    ]
   },
   "hiring_outlook": {
     "label": "Competitive",
-    "reason": "Insufficient evidence to judge; neutral default, treat as unknown."
+    "reason": "There are many fresh postings from 52 distinct employers, indicating high-volume demand."
   },
   "run_notes": {
     "questions_and_answers": [
       {
-        "question": "Which city in Texas are you referring to for the Engineer role?",
+        "question": "What type of engineer are you looking for (e.g., software, civil, mechanical)?",
         "answer": "Software engineer"
       },
       {
-        "question": "What type of engineering are you interested in (e.g., software, civil, mechanical)?",
+        "question": "Are you referring to a specific city in Texas?",
         "answer": "Dallas-Fort Worth area"
-      },
-      {
-        "question": "Are you looking for remote, onsite, or a hybrid work model?",
-        "answer": "Mid-level"
       }
     ],
-    "postings_fetched": 0,
-    "postings_analysed": 0,
-    "postings_relevant": 0,
-    "retries_used": 2,
+    "postings_fetched": 289,
+    "postings_analysed": 289,
+    "postings_relevant": 69,
+    "retries_used": 0,
     "assumptions": [
-      "The request specifies an Engineer role, which was clarified to be a Software Engineer.",
-      "The location specified is the Dallas-Fort Worth area in Texas, USA.",
-      "The requester is looking for a mid-level position.",
+      "The request specifically refers to a Software Engineer role.",
+      "The location is understood as the Dallas-Fort Worth area in Texas, USA.",
       "Hiring outlook is a proxy from demand-side signals only; the jobs API has no candidate-supply data.",
       "All figures are in USD (local currency of the search country); no FX conversion applied."
     ],
     "warnings": [
-      "No relevant postings to analyse; brief contains no market claims.",
-      "Fetch: +0 postings, 0 duplicates removed, 0 unique (0 title-relevant).",
-      "Broaden #1: date range -> 90 days, title variants -> ['Software Engineer', 'Mid-level Software Engineer', 'Software Developer', 'Engineer, Software', 'Application Developer', 'Full Stack Developer', 'Software Development Engineer']",
-      "Fetch: +0 postings, 0 duplicates removed, 0 unique (0 title-relevant).",
-      "Broaden #2: date range -> 180 days, search radius -> 100 km",
-      "Fetch: +0 postings, 0 duplicates removed, 0 unique (0 title-relevant)."
+      "Fetch: +380 postings, 91 duplicates removed, 289 unique (67 title-relevant)."
     ]
   },
   "stats": {
     "demand": {
-      "api_reported_total_matches": 0,
-      "postings_fetched": 0,
-      "postings_analysed": 0,
-      "postings_relevant": 0,
-      "median_age_days": null,
-      "share_posted_last_7d": null,
-      "share_posted_last_30d": null,
-      "top_employers": [],
-      "top5_employer_share": 0,
-      "distinct_employers": 0
+      "api_reported_total_matches": 882,
+      "postings_fetched": 289,
+      "postings_analysed": 289,
+      "postings_relevant": 69,
+      "median_age_days": 2,
+      "share_posted_last_7d": 0.884,
+      "share_posted_last_30d": 1.0,
+      "top_employers": [
+        {
+          "employer": "Deloitte",
+          "postings": 4
+        },
+        {
+          "employer": "Maximus",
+          "postings": 3
+        },
+        {
+          "employer": "Lockheed Martin",
+          "postings": 3
+        },
+        {
+          "employer": "Walmart",
+          "postings": 3
+        },
+        {
+          "employer": "DataAnnotation",
+          "postings": 2
+        },
+        {
+          "employer": "Genesis10",
+          "postings": 2
+        },
+        {
+          "employer": "Google",
+          "postings": 2
+        },
+        {
+          "employer": "Humana",
+          "postings": 2
+        },
+        {
+          "employer": "Capgemini",
+          "postings": 2
+        },
+        {
+          "employer": "CTG",
+          "postings": 2
+        }
+      ],
+      "top5_employer_share": 0.217,
+      "distinct_employers": 52
     },
     "pay": {
       "currency": "USD",
       "period": "annual",
-      "postings_with_disclosed_pay": 0,
-      "disclosure_share": 0,
+      "postings_with_disclosed_pay": 14,
+      "disclosure_share": 0.203,
       "hourly_annualised": 0,
       "outliers_excluded": 0,
-      "predicted_salaries_ignored": 0,
-      "median": null,
-      "p25": null,
-      "p75": null,
-      "dispersion": null
+      "predicted_salaries_ignored": 55,
+      "median": 140200,
+      "p25": 134700,
+      "p75": 152925,
+      "dispersion": 0.13
     },
     "skills": {
-      "top": [],
-      "ungrounded_skills_dropped": 0
+      "top": [
+        {
+          "skill": "Java",
+          "postings": 8,
+          "share": 0.116
+        },
+        {
+          "skill": ".NET",
+          "postings": 6,
+          "share": 0.087
+        },
+        {
+          "skill": "C#",
+          "postings": 6,
+          "share": 0.087
+        },
+        {
+          "skill": "React",
+          "postings": 5,
+          "share": 0.072
+        },
+        {
+          "skill": "design",
+          "postings": 5,
+          "share": 0.072
+        },
+        {
+          "skill": "Angular",
+          "postings": 5,
+          "share": 0.072
+        },
+        {
+          "skill": "Azure",
+          "postings": 4,
+          "share": 0.058
+        },
+        {
+          "skill": "SQL Server",
+          "postings": 4,
+          "share": 0.058
+        },
+        {
+          "skill": "Python",
+          "postings": 3,
+          "share": 0.043
+        },
+        {
+          "skill": "Node.js",
+          "postings": 3,
+          "share": 0.043
+        },
+        {
+          "skill": "AI",
+          "postings": 3,
+          "share": 0.043
+        },
+        {
+          "skill": "optimizing",
+          "postings": 3,
+          "share": 0.043
+        },
+        {
+          "skill": "AI development",
+          "postings": 2,
+          "share": 0.029
+        },
+        {
+          "skill": "test",
+          "postings": 2,
+          "share": 0.029
+        },
+        {
+          "skill": "AWS",
+          "postings": 2,
+          "share": 0.029
+        }
+      ],
+      "ungrounded_skills_dropped": 40
     },
     "unanalysed_postings": 0
   }

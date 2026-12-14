@@ -9,96 +9,96 @@
     "needs_clarification": false,
     "clarifying_questions": [],
     "assumptions": [
-      "The role is clearly identified as 'Data Analyst'.",
-      "The location is specified as 'Bangalore', which is in India."
+      "The role is specifically for a Data Analyst position.",
+      "The location is clarified as Bangalore in India."
     ]
   },
-  "summary": "The analysis of Data Analyst postings in Bangalore shows a small but recent demand with a median salary of INR 1,450,000. However, with only 11 relevant postings analyzed, the sample size is thin, indicating potential limitations in job market insights.",
+  "summary": "The market for Data Analysts in Bangalore currently shows a moderate level of demand, with 23 relevant postings identified. The compensation data is limited, with only 4 postings disclosing salaries, indicating potential data quality concerns.",
   "insights": [
     {
       "topic": "demand",
-      "statement": "There are 11 relevant postings for Data Analyst roles.",
-      "confidence": "Low",
-      "n_postings": 11
+      "statement": "There are currently 23 relevant postings for Data Analyst roles in Bangalore.",
+      "confidence": "Medium",
+      "n_postings": 23
     },
     {
       "topic": "recency",
-      "statement": "90.9% of the postings were made in the last 7 days.",
-      "confidence": "Low",
-      "n_postings": 11
+      "statement": "Approximately 60.9% of postings were made in the last 7 days, indicating fresh demand.",
+      "confidence": "Medium",
+      "n_postings": 23
     },
     {
       "topic": "employers",
-      "statement": "The job postings come from 11 distinct employers, with the top 5 employers accounting for 45.5% of the total postings.",
-      "confidence": "Low",
-      "n_postings": 11
+      "statement": "A total of 23 distinct employers are actively hiring for Data Analyst positions.",
+      "confidence": "Medium",
+      "n_postings": 23
     },
     {
       "topic": "compensation",
-      "statement": "The median disclosed salary for this role is INR 1,450,000, based on 1 posting.",
+      "statement": "The median salary for a Data Analyst in Bangalore is INR 1,425,000 based on 4 postings with disclosed pay.",
       "confidence": "Low",
-      "n_postings": 1
-    },
-    {
-      "topic": "skills",
-      "statement": "The top skills required include Power BI (18.2%), Excel (9.1%), and SQL (9.1%).",
-      "confidence": "Low",
-      "n_postings": 11
+      "n_postings": 4
     },
     {
       "topic": "data_quality",
-      "statement": "The sample includes 40 unanalysed postings, indicating low data quality and transparency.",
-      "confidence": "Low",
-      "n_postings": 11
+      "statement": "Only 4 postings disclosed salary information, leading to a disclosure share of 17.4%.",
+      "confidence": "Medium",
+      "n_postings": 23
+    },
+    {
+      "topic": "skills",
+      "statement": "The top skills required for Data Analyst roles include SQL (4 postings) and business intelligence (2 postings).",
+      "confidence": "Medium",
+      "n_postings": 23
     }
   ],
   "recommendations": {
     "suggested_title": "Data Analyst",
     "salary_band": null,
     "lead_skills": [
-      "Power BI",
-      "Excel",
-      "data pipelines",
-      "Data Visualization",
-      "Tableau",
-      "MIS",
-      "SQL"
+      "SQL",
+      "business intelligence",
+      "Spark",
+      "Python",
+      "Power BI"
     ]
   },
   "hiring_outlook": {
     "label": "Competitive",
-    "reason": "High volume of recent postings suggests strong market activity, but the demand is concentrated among few employers."
+    "reason": "There is fresh, high-volume demand with many employers, indicating competition for candidates."
   },
   "run_notes": {
     "questions_and_answers": [],
-    "postings_fetched": 108,
-    "postings_analysed": 68,
-    "postings_relevant": 11,
+    "postings_fetched": 129,
+    "postings_analysed": 129,
+    "postings_relevant": 23,
     "retries_used": 0,
     "assumptions": [
-      "The role is clearly identified as 'Data Analyst'.",
-      "The location is specified as 'Bangalore', which is in India.",
+      "The role is specifically for a Data Analyst position.",
+      "The location is clarified as Bangalore in India.",
       "Hiring outlook is a proxy from demand-side signals only; the jobs API has no candidate-supply data.",
       "All figures are in INR (local currency of the search country); no FX conversion applied."
     ],
     "warnings": [
-      "Fetch: +116 postings, 8 duplicates removed, 108 unique (39 title-relevant).",
-      "Analysis error: Structured call for BatchExtraction failed: [openai/gpt-4o-mini] Error code: 402 - This request would exceed your available credits given your current in-flight requests. Retry after in-flight requests settle, or add credits.",
-      "40 of 40 postings in a batch could not be analysed."
+      "Fetch: +169 postings, 40 duplicates removed, 129 unique (42 title-relevant)."
     ]
   },
   "stats": {
     "demand": {
-      "api_reported_total_matches": 214,
-      "postings_fetched": 108,
-      "postings_analysed": 68,
-      "postings_relevant": 11,
-      "median_age_days": 1,
-      "share_posted_last_7d": 0.909,
+      "api_reported_total_matches": 202,
+      "postings_fetched": 129,
+      "postings_analysed": 129,
+      "postings_relevant": 23,
+      "median_age_days": 6,
+      "share_posted_last_7d": 0.609,
       "share_posted_last_30d": 1.0,
       "top_employers": [
         {
-          "employer": "CSC",
+          "employer": "Target",
+          "postings": 1
+        },
+        {
+          "employer": "Cisco",
           "postings": 1
         },
         {
@@ -106,7 +106,15 @@
           "postings": 1
         },
         {
-          "employer": "HSBC",
+          "employer": "Labcorp",
+          "postings": 1
+        },
+        {
+          "employer": "Kyndryl",
+          "postings": 1
+        },
+        {
+          "employer": "CSC",
           "postings": 1
         },
         {
@@ -114,19 +122,7 @@
           "postings": 1
         },
         {
-          "employer": "MiQ",
-          "postings": 1
-        },
-        {
-          "employer": "Labcorp",
-          "postings": 1
-        },
-        {
           "employer": "Scripbox",
-          "postings": 1
-        },
-        {
-          "employer": "Citigroup",
           "postings": 1
         },
         {
@@ -134,66 +130,106 @@
           "postings": 1
         },
         {
-          "employer": "India's first online school",
+          "employer": "MiQ",
           "postings": 1
         }
       ],
-      "top5_employer_share": 0.455,
-      "distinct_employers": 11
+      "top5_employer_share": 0.217,
+      "distinct_employers": 23
     },
     "pay": {
       "currency": "INR",
       "period": "annual",
-      "postings_with_disclosed_pay": 1,
-      "disclosure_share": 0.091,
+      "postings_with_disclosed_pay": 4,
+      "disclosure_share": 0.174,
       "hourly_annualised": 0,
       "outliers_excluded": 0,
       "predicted_salaries_ignored": 0,
-      "median": 1450000,
-      "p25": null,
-      "p75": null,
-      "dispersion": null
+      "median": 1425000,
+      "p25": 1200000,
+      "p75": 1575000,
+      "dispersion": 0.263
     },
     "skills": {
       "top": [
         {
+          "skill": "SQL",
+          "postings": 4,
+          "share": 0.174
+        },
+        {
+          "skill": "business intelligence",
+          "postings": 2,
+          "share": 0.087
+        },
+        {
+          "skill": "Spark",
+          "postings": 2,
+          "share": 0.087
+        },
+        {
+          "skill": "Python",
+          "postings": 2,
+          "share": 0.087
+        },
+        {
           "skill": "Power BI",
           "postings": 2,
-          "share": 0.182
+          "share": 0.087
+        },
+        {
+          "skill": "advanced analytics",
+          "postings": 1,
+          "share": 0.043
+        },
+        {
+          "skill": "supply chain",
+          "postings": 1,
+          "share": 0.043
+        },
+        {
+          "skill": "data management",
+          "postings": 1,
+          "share": 0.043
+        },
+        {
+          "skill": "Credit Risk",
+          "postings": 1,
+          "share": 0.043
+        },
+        {
+          "skill": "PL/SQL",
+          "postings": 1,
+          "share": 0.043
+        },
+        {
+          "skill": "Risk Analytics",
+          "postings": 1,
+          "share": 0.043
+        },
+        {
+          "skill": "SAS",
+          "postings": 1,
+          "share": 0.043
         },
         {
           "skill": "Excel",
           "postings": 1,
-          "share": 0.091
+          "share": 0.043
         },
         {
           "skill": "data pipelines",
           "postings": 1,
-          "share": 0.091
+          "share": 0.043
         },
         {
-          "skill": "Data Visualization",
+          "skill": "data modelling",
           "postings": 1,
-          "share": 0.091
-        },
-        {
-          "skill": "Tableau",
-          "postings": 1,
-          "share": 0.091
-        },
-        {
-          "skill": "MIS",
-          "postings": 1,
-          "share": 0.091
-        },
-        {
-          "skill": "SQL",
-          "postings": 1,
-          "share": 0.091
+          "share": 0.043
         }
       ],
       "ungrounded_skills_dropped": 6
     },
-    "unanalysed_postings": 40
+    "unanalysed_postings": 0
   }
 }

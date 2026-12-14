@@ -9,6 +9,7 @@ from langgraph.types import Command
 from scout import analytics, llm, tools
 from scout.graph import build_graph
 from scout.schemas import *
+from scout.store import PersistentMemoryStore
 
 
 def make_posting(i, title="Data Analyst", sal=(600000, 800000), pred=False, desc="Python SQL Power BI postgres required"):
@@ -197,3 +198,53 @@ def test_junk_skills_filtered():
     ext = [{"posting_id": p["id"], "relevant": True, "skills": ["data", "Data Analyst", "Senior Data Analyst", "data analytics", "SQL", "powerbi"]} for p in ps]
     s = analytics.compute_stats(ps, ext, "INR", 3, role="Data Analyst")
     assert {x["skill"] for x in s["skills"]["top"]} == {"SQL", "Power BI"}
+
+
+def test_store_remembers_currency_across_runs(fakes, monkeypatch, tmp_path):
+    fake_api(monkeypatch, 60)
+    store_path = tmp_path / "store.json"
+    orig = llm.structured_call
+
+    def dispatch(schema, messages, attempts=2):
+        if schema is ParsedRequest:
+            human = messages[-1].content
+            cur = "EUR" if "EUR" in human else None
+            return ParsedRequest(role="Software Engineer", location="Berlin", country_code="de",
+                                 currency=cur, needs_clarification=False)
+        return orig(schema, messages, attempts)
+
+    monkeypatch.setattr(llm, "structured_call", dispatch)
+    g1 = build_graph(store=PersistentMemoryStore(store_path))
+    r1 = run(g1, {"raw_request": "Software Engineer, Berlin, budget in EUR",
+                  "options": {"out_dir": str(tmp_path / "r1"), "user_id": "alice"}},
+             {"configurable": {"thread_id": "store-1"}})
+    assert r1["brief"]["request"]["currency"] == "EUR"
+    assert store_path.exists()
+
+    # Second run on a fresh graph/store instance (different thread_id, no currency in request)
+    g2 = build_graph(store=PersistentMemoryStore(store_path))
+    r2 = run(g2, {"raw_request": "Software Engineer, Berlin",
+                  "options": {"out_dir": str(tmp_path / "r2"), "user_id": "alice"}},
+             {"configurable": {"thread_id": "store-2"}})
+    assert r2["brief"]["request"]["currency"] == "EUR"
+    assert any("currency=EUR" in a for a in r2["brief"]["run_notes"]["assumptions"])
+
+
+def test_broaden_cleans_descriptive_location():
+    from scout import nodes
+    assert nodes._clean_where("Dallas-Fort Worth area") == "Dallas-Fort Worth"
+    assert nodes._clean_where("San Francisco Bay Area") == "San Francisco"
+    out = nodes.broaden({"plan": {"title_variants": ["Software Engineer"], "where": "Dallas-Fort Worth",
+                                  "country_code": "us", "max_days_old": 30, "target_postings": 100,
+                                  "distance_km": None, "rationale": ""},
+                         "request": {"role": "Software Engineer"}, "postings": [], "retries": 0})
+    assert out["plan"]["where"] == "Dallas"
+
+
+def test_init_model_respects_direct_google_genai(monkeypatch):
+    calls = []
+    monkeypatch.setattr(llm, "init_chat_model", lambda model, **kw: calls.append((model, kw)) or object())
+    monkeypatch.setenv("OPENROUTER_API_KEY", "or-key")
+    llm._init_model("google_genai:gemini-2.5-flash")
+    assert calls[0][0] == "google_genai:gemini-2.5-flash"
+    assert "base_url" not in calls[0][1]
