@@ -4,6 +4,7 @@ from datetime import datetime
 from pathlib import Path
 
 from langchain_core.messages import HumanMessage, SystemMessage, ToolMessage
+from langgraph.store.base import BaseStore
 from langgraph.types import Send, interrupt
 
 from . import llm, prompts
@@ -18,14 +19,53 @@ from .tools import search_jobs
 SUPPORTED = set(COUNTRY_CURRENCY)
 
 
+def _clean_where(loc: str) -> str:
+    """Strip descriptive area/metro words that break Adzuna geocoding."""
+    s = re.sub(r"\b(bay\s+area|metro\s+area|metropolitan\s+area|area|region)\b", "", loc, flags=re.I)
+    s = re.sub(r"\bgreater\s+", "", s, flags=re.I)
+    s = re.sub(r"\s+,", ",", s)
+    return re.sub(r"\s{2,}", " ", s).strip(" ,") or loc.strip()
+
+
 # =============================== STEP 1-2: intake + clarify ===============================
-def intake(state):
+def intake(state, *, store: BaseStore | None = None):
     qa = state.get("clarifications", [])
     forced = state.get("clarify_rounds", 0) >= MAX_CLARIFY_ROUNDS
+    user_id = state.get("options", {}).get("user_id") or "default"
+    saved = store.get(("preferences", user_id), "user_prefs") if store else None
+    prefs = dict(saved.value) if saved else {}
+    memory_hint = (f"\nRemembered user preferences from prior runs: {json.dumps(prefs)}. "
+                   "Apply them as defaults ONLY when the current request does not state them.") if prefs else ""
+
     ctx = f"Request: {state['raw_request']}\n" + "".join(f"Q: {x['question']}\nA: {x['answer']}\n" for x in qa)
     p = llm.structured_call(ParsedRequest, [
-        SystemMessage(prompts.INTAKE.format(forced=prompts.FORCED if forced else "")), HumanMessage(ctx)])
+        SystemMessage(prompts.INTAKE.format(forced=prompts.FORCED if forced else "", memory_hint=memory_hint)),
+        HumanMessage(ctx),
+    ])
     p.country_code = (p.country_code or "").lower() or None
+    if p.currency:
+        p.currency = p.currency.strip().upper()
+
+    # Apply remembered preferences from LangGraph Store if still unspecified
+    if not p.currency and prefs.get("currency"):
+        p.currency = prefs["currency"]
+        p.assumptions.append(f"Applied remembered preference from long-term store: currency={prefs['currency']}.")
+    if p.work_mode == "any" and prefs.get("work_mode") in ("remote", "onsite", "hybrid"):
+        p.work_mode = prefs["work_mode"]
+        p.assumptions.append(f"Applied remembered preference from long-term store: work_mode={prefs['work_mode']}.")
+
+    # Persist newly expressed preferences to LangGraph Store for future runs
+    notes = []
+    new_prefs = dict(prefs)
+    if p.currency and p.currency != prefs.get("currency"):
+        new_prefs["currency"] = p.currency
+        notes.append(f"Saved user preference in Store ({user_id}): currency={p.currency}")
+    if p.work_mode != "any" and p.work_mode != prefs.get("work_mode"):
+        new_prefs["work_mode"] = p.work_mode
+        notes.append(f"Saved user preference in Store ({user_id}): work_mode={p.work_mode}")
+    if store and new_prefs != prefs:
+        store.put(("preferences", user_id), "user_prefs", new_prefs)
+
     questions = p.clarifying_questions[:3]
     # deterministic guard: we cannot search without a supported country
     if not forced and p.country_code not in SUPPORTED and not (p.needs_clarification and questions):
@@ -37,7 +77,10 @@ def intake(state):
             p.assumptions.append("Clarification limit reached; proceeded with best-guess interpretation.")
     if p.needs_clarification and not questions:
         p.needs_clarification = False
-    return {"request": p.model_dump(), "pending_questions": questions if p.needs_clarification else []}
+    out = {"request": p.model_dump(), "pending_questions": questions if p.needs_clarification else []}
+    if notes:
+        out["notes"] = notes
+    return out
 
 
 def route_after_intake(state) -> str:
@@ -62,7 +105,7 @@ def plan(state):
     r = state["request"]
     p = llm.structured_call(SearchPlan, [SystemMessage(prompts.PLAN), HumanMessage(json.dumps(r))])
     p.country_code = r["country_code"] or p.country_code
-    p.where = r["location"] or p.where
+    p.where = _clean_where(p.where or r["location"])
     p.max_days_old = max(1, min(p.max_days_old, 180))
     p.target_postings = max(20, min(p.target_postings, 500))
     uniq, seen = [], set()
@@ -172,6 +215,9 @@ def route_after_fetch(state):
 def broaden(state):
     n = state.get("retries", 0) + 1
     p = SearchPlan(**state["plan"])
+    empty_pool = len(state.get("postings", [])) == 0
+    if empty_pool and "-" in p.where:
+        p.where = p.where.split("-", 1)[0].strip()
     if n == 1:
         p.max_days_old = max(p.max_days_old, 90)
         try:
@@ -180,11 +226,13 @@ def broaden(state):
             p.title_variants = (p.title_variants + [v for v in extra if v.lower() not in {x.lower() for x in p.title_variants}])[:7]
         except llm.LLMError:
             pass
-        msg = f"Broaden #1: date range -> {p.max_days_old} days, title variants -> {p.title_variants}"
+        msg = f"Broaden #1: where -> '{p.where}', date range -> {p.max_days_old} days, title variants -> {p.title_variants}"
     else:
+        if empty_pool and "," in p.where:
+            p.where = p.where.split(",", 1)[0].strip()
         p.max_days_old = 180
         p.distance_km = max(p.distance_km or 0, 100)
-        msg = f"Broaden #2: date range -> 180 days, search radius -> {p.distance_km} km"
+        msg = f"Broaden #2: where -> '{p.where}', date range -> 180 days, search radius -> {p.distance_km} km"
     return {"plan": p.model_dump(), "retries": n, "notes": [msg]}
 
 

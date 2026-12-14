@@ -43,7 +43,8 @@ def new_session():
 
 if "graph" not in S:
     new_session()
-    S.setdefault("conc", 3)
+    S.setdefault("conc", 2)
+    S.setdefault("user_id", "default")
 
 
 def cfg():
@@ -111,6 +112,14 @@ with st.sidebar:
         if st.button(ex, key=f"ex_{ex}", disabled=S.phase != "input"):
             S.req = ex
     S.conc = st.slider("Parallel analysis batches", 1, 4, S.conc, help="Lower this if your LLM key hits rate limits.")
+    st.text_input("Profile ID (long-term memory)", key="user_id", disabled=S.phase != "input")
+    uid = (S.get("user_id") or "default").strip() or "default"
+    saved_item = S.graph.store.get(("preferences", uid), "user_prefs") if getattr(S.graph, "store", None) else None
+    if saved_item and saved_item.value:
+        st.caption(f"Remembered preferences: `{saved_item.value}`")
+        if st.button("Clear remembered preferences", key="clear_prefs", disabled=S.phase != "input"):
+            S.graph.store.delete(("preferences", uid), "user_prefs")
+            st.rerun()
     st.markdown("**Agent graph**")
     st.graphviz_chart("""digraph { rankdir=TB; node [shape=box, style="rounded,filled", fillcolor="#eef2ff", fontsize=11];
       intake -> clarify [label="ambiguous"]; clarify -> intake; intake -> plan [label="clear"];
@@ -130,7 +139,8 @@ if S.phase == "input":
     st.text_input("Hiring request", key="req", placeholder="e.g. Data Analyst, Bangalore")
     st.checkbox("Let me review the search plan before fetching", key="approve")
     if st.button("Build market brief", type="primary") and S.get("req", "").strip():
-        run_and_refresh({"raw_request": S.req.strip(), "options": {"require_plan_approval": bool(S.get("approve"))}})
+        uid = (S.get("user_id") or "default").strip() or "default"
+        run_and_refresh({"raw_request": S.req.strip(), "options": {"require_plan_approval": bool(S.get("approve")), "user_id": uid}})
 
 elif S.phase == "clarify":
     qs = S.interrupt["questions"]

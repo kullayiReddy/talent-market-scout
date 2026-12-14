@@ -3,9 +3,10 @@ from langgraph.graph import END, START, StateGraph
 
 from . import nodes as n
 from .state import ScoutState
+from .store import default_store
 
 
-def build_graph(checkpointer=None):
+def build_graph(checkpointer=None, store=None):
     g = StateGraph(ScoutState)
     for name in ["intake", "clarify", "plan", "plan_review", "fetch", "broaden", "analyse_batch", "merge", "write_brief", "finalize"]:
         g.add_node(name, getattr(n, name))
@@ -21,4 +22,4 @@ def build_graph(checkpointer=None):
     g.add_edge("merge", "write_brief")
     g.add_edge("write_brief", "finalize")
     g.add_edge("finalize", END)
-    return g.compile(checkpointer=checkpointer or MemorySaver())
+    return g.compile(checkpointer=checkpointer or MemorySaver(), store=store or default_store())

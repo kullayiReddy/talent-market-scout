@@ -4,6 +4,7 @@ __pycache__/
 .venv/
 .pytest_cache/
 .pytest-basetemp/
+.scout_store.json
 outputs/
 Joveo_Talent_Agent_Assessment.pdf
 .streamlit/secrets.toml
